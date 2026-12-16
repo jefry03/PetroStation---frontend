@@ -2,12 +2,14 @@
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 import { getStationById, getServicesByStation, getFuelTypesByStation ,  getReviewsByStation , deleteStation } from "../services/allStationService";
-
+import { getAllReviews, createReview } from "../services/allReviewsService";
 function StationDetails() {
   const [station, setStation] = useState(null);
   const [services, setServices] = useState([]);
   const [fuelTypes, setFuelTypes] = useState([]);
   const [reviews, setReviews] = useState([]);
+const [rating, setRating] = useState(5);
+const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -20,6 +22,24 @@ function StationDetails() {
     navigate("/stations");
   }
 }
+async function handleCreateReview(event) {
+  event.preventDefault();
+
+  try {
+    const newReview = await createReview(stationId, {
+      rating: Number(rating),
+      comment: comment
+    });
+
+    setReviews([...reviews, newReview]);
+    setRating(5);
+    setComment("");
+
+  } catch (err) {
+    console.error(err);
+    setError("Failed to create review");
+  }
+}
   useEffect(() => {
     async function loadStation() {
       try {
@@ -27,11 +47,12 @@ function StationDetails() {
         const response = await getStationById(stationId);
         const servicesResponse = await getServicesByStation(stationId);
         const fuelResponse = await getFuelTypesByStation(stationId);
-        const reviewsResponse = await getReviewsByStation(stationId);
+        const reviewsData = await getAllReviews(stationId);
+        setReviews(reviewsData);
         setStation(response);
         setServices(servicesResponse);
         setFuelTypes(fuelResponse);
-        setReviews(reviewsResponse);
+       
       } catch (err) {
         console.error(err);
         setError("Failed to load station details");
@@ -125,7 +146,33 @@ function StationDetails() {
           <p>No fuel types available</p>
         )}
       </div>
+
       <h2>Reviews</h2>
+      <h2>Add Review</h2>
+
+<form onSubmit={handleCreateReview}>
+  <label>Rating:</label>
+
+  <select
+    value={rating}
+    onChange={(event) => setRating(event.target.value)}
+  >
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+  </select>
+
+  <label>Comment:</label>
+
+  <textarea
+    value={comment}
+    onChange={(event) => setComment(event.target.value)}
+  />
+
+  <button type="submit">Submit Review</button>
+</form>
 
 <div className="station-info">
   {reviews.length > 0 ? (

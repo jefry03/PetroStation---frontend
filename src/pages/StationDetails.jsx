@@ -1,10 +1,12 @@
 
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
-import { getStationById } from "../services/allStationService";
+import { getStationById, getServicesByStation, getFuelTypesByStation } from "../services/allStationService";
 
 function StationDetails() {
   const [station, setStation] = useState(null);
+  const [services, setServices] = useState([]);
+  const [fuelTypes, setFuelTypes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -16,7 +18,12 @@ function StationDetails() {
       try {
         setLoading(true);
         const response = await getStationById(stationId);
+        const servicesResponse = await getServicesByStation(stationId);
+        const fuelResponse = await getFuelTypesByStation(stationId);
         setStation(response);
+        setServices(servicesResponse);
+        setFuelTypes(fuelResponse);
+
       } catch (err) {
         console.error(err);
         setError("Failed to load station details");
@@ -78,6 +85,39 @@ function StationDetails() {
           <p>{station.openingHours}</p>
         </div>
 
+      </div>
+      <h2>Services</h2>
+
+      <div className="station-info">
+        {services.length > 0 ? (
+          services.map((service) => (
+            <div className="info-card" key={service._id}>
+              <h3>{service.name}</h3>
+              <p>
+                {service.available ? "Available" : "Unavailable"}
+              </p>
+            </div>
+          ))
+        ) : (
+          <p>No services available</p>
+        )}
+      </div>
+
+      <h2>Fuel Types</h2>
+
+      <div className="station-info">
+        {fuelTypes.length > 0 ? (
+          fuelTypes.map((fuel) => (
+            <div className="info-card" key={fuel._id}>
+              <h3>{fuel.name}</h3>
+              <p>
+                {fuel.available ? "Available" : "Unavailable"}
+              </p>
+            </div>
+          ))
+        ) : (
+          <p>No fuel types available</p>
+        )}
       </div>
 
     </main>

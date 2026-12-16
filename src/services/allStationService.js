@@ -24,3 +24,12 @@ export async function updateStation(StationId , StationBody){
 export async function deleteStation(StationId){
     const response = await api.delete(`/stations/${StationId}`)
 }
+export async function getServicesByStation(StationId) {
+  const response = await api.get(`/service/${StationId}`);
+  return response.data;
+}
+
+export async function getFuelTypesByStation(StationId) {
+  const response = await api.get(`/FuelTypes/${StationId}`);
+  return response.data;
+}

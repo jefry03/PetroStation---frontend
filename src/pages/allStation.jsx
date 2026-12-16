@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { getAllStations } from "../services/allStationService"
+import { Link } from 'react-router'
 
 function AllStation() {
   const [stations, setStations] = useState([])
@@ -7,6 +8,7 @@ function AllStation() {
   useEffect(() => {
     async function loadStations() {
       try {
+        console.log('test')
         const stationResponse = await getAllStations()
         setStations(stationResponse)
       } catch (err) {
@@ -23,6 +25,7 @@ function AllStation() {
       {stations.map((oneStation) => (
         <div key={oneStation.id}>
           <p>Name: {oneStation.name}</p>
+          <Link to={`/stations/${oneStation._id}`}>Details</Link>
         </div>
       ))}
     </div>

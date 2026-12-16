@@ -6,6 +6,7 @@ import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AllStation from "./pages/allStation"
+import StationDetails from "./pages/StationDetails"
 function App() {
   return (
     <div>
@@ -16,7 +17,9 @@ function App() {
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
          {/*stations*/}
-         <Route path="/station" element={<AllStation/>} />
+        <Route path="/stations" element={<ProtectedRoute><AllStation /></ProtectedRoute>} />
+        <Route path="/stations/:stationId" element={<ProtectedRoute>< StationDetails/></ProtectedRoute>} />
+
       </Routes>
     </div>
   );

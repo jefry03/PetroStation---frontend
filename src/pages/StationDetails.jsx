@@ -1,12 +1,13 @@
 
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
-import { getStationById, getServicesByStation, getFuelTypesByStation } from "../services/allStationService";
+import { getStationById, getServicesByStation, getFuelTypesByStation ,  getReviewsByStation } from "../services/allStationService";
 
 function StationDetails() {
   const [station, setStation] = useState(null);
   const [services, setServices] = useState([]);
   const [fuelTypes, setFuelTypes] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -20,10 +21,11 @@ function StationDetails() {
         const response = await getStationById(stationId);
         const servicesResponse = await getServicesByStation(stationId);
         const fuelResponse = await getFuelTypesByStation(stationId);
+        const reviewsResponse = await getReviewsByStation(stationId);
         setStation(response);
         setServices(servicesResponse);
         setFuelTypes(fuelResponse);
-
+        setReviews(reviewsResponse);
       } catch (err) {
         console.error(err);
         setError("Failed to load station details");
@@ -119,7 +121,23 @@ function StationDetails() {
           <p>No fuel types available</p>
         )}
       </div>
+      <h2>Reviews</h2>
 
+<div className="station-info">
+  {reviews.length > 0 ? (
+    reviews.map((review) => (
+      <div className="info-card" key={review._id}>
+        <h3>{review.user?.username || "Unknown User"}</h3>
+
+        <p>{(review.rating)}</p>
+
+        <p>{review.comment || "No comment"}</p>
+      </div>
+    ))
+  ) : (
+    <p>No reviews available</p>
+  )}
+</div>
     </main>
   );
 }

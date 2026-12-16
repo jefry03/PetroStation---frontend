@@ -33,3 +33,8 @@ export async function getFuelTypesByStation(StationId) {
   const response = await api.get(`/FuelTypes/${StationId}`);
   return response.data;
 }
+
+export async function getReviewsByStation(StationId) {
+    const response = await api.get(`/review/station/${StationId}`);
+    return response.data;
+}

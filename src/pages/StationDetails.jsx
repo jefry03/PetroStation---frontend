@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 import { getStationById, getServicesByStation, getFuelTypesByStation ,  getReviewsByStation , deleteStation } from "../services/allStationService";
 import { getAllReviews, createReview } from "../services/allReviewsService";
+import { useAuth } from "../context/AuthContext";
 function StationDetails() {
   const [station, setStation] = useState(null);
   const [services, setServices] = useState([]);
@@ -12,9 +13,11 @@ const [rating, setRating] = useState(5);
 const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+ 
 
   const { stationId } = useParams();
   const navigate = useNavigate();
+   const { user } = useAuth();
   async function handleDelete() {
   const confirmDelete = window.confirm("Are you sure you want to delete this station?");
   if (confirmDelete) {
@@ -183,6 +186,12 @@ async function handleCreateReview(event) {
         <p>{(review.rating)}</p>
 
         <p>{review.comment || "No comment"}</p>
+        {review.user?._id === user._id && (
+    <>
+        <button>Edit</button>
+        <button>Delete</button>
+    </>
+)}
       </div>
     ))
   ) : (

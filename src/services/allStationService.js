@@ -16,14 +16,17 @@ export async function getStationById(StationId){
 }
 
 
-export async function updateStation(StationId , StationBody){
-    const response = await api.put(`/stations/${StationId}`,StationBody)
+export async function updateStation(StationId, StationBody) {
+    const response = await api.put(`/stations/${StationId}`, StationBody);
+    return response.data;
+}
+
+export async function deleteStation(StationId) {
+    const response = await api.delete(`/stations/${StationId}`);
+    return response.data;
 }
 
 
-export async function deleteStation(StationId){
-    const response = await api.delete(`/stations/${StationId}`)
-}
 export async function getServicesByStation(StationId) {
   const response = await api.get(`/service/${StationId}`);
   return response.data;

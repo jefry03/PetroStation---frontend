@@ -1,7 +1,7 @@
 
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
-import { getStationById, getServicesByStation, getFuelTypesByStation ,  getReviewsByStation } from "../services/allStationService";
+import { getStationById, getServicesByStation, getFuelTypesByStation ,  getReviewsByStation , deleteStation } from "../services/allStationService";
 
 function StationDetails() {
   const [station, setStation] = useState(null);
@@ -13,7 +13,13 @@ function StationDetails() {
 
   const { stationId } = useParams();
   const navigate = useNavigate();
-
+  async function handleDelete() {
+  const confirmDelete = window.confirm("Are you sure you want to delete this station?");
+  if (confirmDelete) {
+    await deleteStation(stationId);
+    navigate("/stations");
+  }
+}
   useEffect(() => {
     async function loadStation() {
       try {
@@ -52,10 +58,8 @@ function StationDetails() {
   return (
     <main className="station-details">
 
-      <button onClick={() => navigate("/stations")}>
-        Back to Stations
-      </button>
-
+      <button onClick={() => navigate("/stations")}>Back to Stations</button>
+       <button onClick={handleDelete}>Delete Station</button>
       <h1>{station.name}</h1>
 
       <p>Station Information</p>

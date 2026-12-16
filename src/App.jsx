@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AllStation from "./pages/allStation"
 import StationDetails from "./pages/StationDetails"
+import CreateStation from "./pages/CreateStation";
 function App() {
   return (
     <div>
@@ -19,6 +20,7 @@ function App() {
          {/*stations*/}
         <Route path="/stations" element={<ProtectedRoute><AllStation /></ProtectedRoute>} />
         <Route path="/stations/:stationId" element={<ProtectedRoute>< StationDetails/></ProtectedRoute>} />
+        <Route path="/stations/create" element={<CreateStation />} />
 
       </Routes>
     </div>

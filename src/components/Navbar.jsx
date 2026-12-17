@@ -6,10 +6,14 @@ function Navbar() {
   return (
     <nav>
       <Link to='/'>Homepage</Link> 
+       <Link to='/stations'>Stations</Link>
       {user 
       ? 
       (<>
       <Link to='/dashboard'>Dashboard</Link>
+       {user.role === 'admin' && (
+          <Link to='/stations/create'>Create Station</Link>
+          )}
       <button onClick={logout}>Sign Out</button>
       </>) : 
       (<>

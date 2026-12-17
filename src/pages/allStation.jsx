@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { getAllStations } from "../services/allStationService"
 import { Link } from 'react-router'
-
+import { getServicesByStation } from "../services/allServicesService"
 function AllStation() {
   const [stations, setStations] = useState([])
   const [search, setSearch] = useState('')
+  const [selectedFilter, setSelectedFilter] = useState('all')
 
   useEffect(() => {
     async function loadStations() {
       try {
         console.log('test')
         const stationResponse = await getAllStations()
+         for (let station of stationResponse) {
+      station.services = await getServicesByStation(station._id)
+    }
         setStations(stationResponse)
       } catch (err) {
         console.error(err)
@@ -19,20 +23,45 @@ function AllStation() {
 
     loadStations()
   }, [])
-const filteredStations = stations.filter((station) =>
+let filteredStations = stations.filter((station) =>
   station.name.toLowerCase().includes(search.toLowerCase())
 )
+if (selectedFilter !== 'all') {
+  filteredStations = filteredStations.filter((station) =>
+    station.services?.some(
+      (service) =>
+        service.name === selectedFilter && service.available
+    )
+  )
+}
   return (
     <div>
       <h1>all station</h1>
       <input
-  type="text"
-  placeholder="Search station..."
-  value={search}
-  onChange={(e) => setSearch(e.target.value)}
-/>
+        type="text"
+        placeholder="Search station..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+      <div>
+        <button onClick={() => setSelectedFilter('ATM')}>
+          ATM
+        </button>
+
+        <button onClick={() => setSelectedFilter('Repair Workshop')}>
+          Repair Workshop
+        </button>
+
+        <button onClick={() => setSelectedFilter('Commercial Shops')}>
+          Commercial Shops
+        </button>
+
+        <button onClick={() => setSelectedFilter('all')}>
+          Show All
+        </button>
+      </div>
       {filteredStations.map((oneStation) => (
-        <div key={oneStation.id}>
+        <div key={oneStation._id}>
           <p>Name: {oneStation.name}</p>
           <Link to={`/stations/${oneStation._id}`}>Details</Link>
         </div>

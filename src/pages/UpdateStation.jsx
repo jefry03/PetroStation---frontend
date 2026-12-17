@@ -29,6 +29,7 @@ function UpdateStation() {
         latitude: "",
         longitude: "",
         openingHours: "",
+        image: "",
         services: [],
         fuelTypes: []
     });
@@ -58,6 +59,7 @@ function UpdateStation() {
             latitude: response.latitude,
             longitude: response.longitude,
             openingHours: response.openingHours,
+            image: response.image,
             services: servicesResponse.map(service => service.name),
             fuelTypes: fuelResponse.map(fuel => fuel.name)
         });
@@ -97,6 +99,8 @@ function UpdateStation() {
             latitude: Number(formData.latitude),
             longitude: Number(formData.longitude),
             openingHours: formData.openingHours
+            ,
+            image: formData.image
         };
 
         await updateStation(stationId, stationData);

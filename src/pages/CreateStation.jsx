@@ -15,6 +15,7 @@ function CreateStation() {
         latitude: "",
         longitude: "",
         openingHours: "",
+        image: "",
         services: [],
         fuelTypes: []
     });
@@ -50,7 +51,8 @@ function CreateStation() {
             block: Number(formData.block),
             latitude: Number(formData.latitude),
             longitude: Number(formData.longitude),
-            openingHours: formData.openingHours
+            openingHours: formData.openingHours ,
+            image: formData.image
         };
 
         const response = await createStation(stationData);

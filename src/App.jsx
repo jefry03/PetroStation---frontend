@@ -9,20 +9,23 @@ import AllStation from "./pages/allStation"
 import StationDetails from "./pages/StationDetails"
 import CreateStation from "./pages/CreateStation";
 import UpdateStation from "./pages/UpdateStation";
+import EditReview from "./pages/EditReview";
 function App() {
   return (
     <div>
-      <Navbar/>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-         {/*stations*/}
+        {/*stations*/}
         <Route path="/stations" element={<ProtectedRoute><AllStation /></ProtectedRoute>} />
         <Route path="/stations/:stationId/update" element={<ProtectedRoute><UpdateStation /></ProtectedRoute>} />
-        <Route path="/stations/:stationId" element={<ProtectedRoute>< StationDetails/></ProtectedRoute>} />
+        <Route path="/stations/:stationId" element={<ProtectedRoute>< StationDetails /></ProtectedRoute>} />
         <Route path="/stations/create" element={<CreateStation />} />
+        <Route path="/reviews/:ReviewId/edit"element={<ProtectedRoute><EditReview /></ProtectedRoute>}/>
+
 
       </Routes>
     </div>

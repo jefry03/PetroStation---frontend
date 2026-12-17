@@ -116,6 +116,30 @@ async function handleCreateReview(event) {
         </div>
 
       </div>
+      <h2>Station Location</h2>
+
+{station.latitude != null && station.longitude != null ? (
+  <>
+    <iframe
+      title="Station Location"
+      width="100%"
+      height="350"
+      src={`https://www.google.com/maps?q=${station.latitude},${station.longitude}&z=15&output=embed`}
+      allowFullScreen
+      loading="lazy"
+    />
+
+    <a
+      href={`https://www.google.com/maps/dir/?api=1&destination=${station.latitude},${station.longitude}`}
+      target="_blank"
+      rel="noreferrer"
+    >
+      Get Directions
+    </a>
+  </>
+) : (
+  <p>Location not available</p>
+)}
       <h2>Services</h2>
 
       <div className="station-info">
@@ -186,9 +210,13 @@ async function handleCreateReview(event) {
         <p>{(review.rating)}</p>
 
         <p>{review.comment || "No comment"}</p>
-        {review.user?._id === user._id && (
+        {review.user?._id === user?._id && (
     <>
-        <button>Edit</button>
+        <button
+          onClick={() => navigate(`/reviews/${review._id}/edit`)}
+        >
+          Edit
+        </button>
         <button>Delete</button>
     </>
 )}

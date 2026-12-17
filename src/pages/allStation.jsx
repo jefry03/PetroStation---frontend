@@ -6,6 +6,7 @@ function AllStation() {
   const [stations, setStations] = useState([])
   const [search, setSearch] = useState('')
   const [selectedFilter, setSelectedFilter] = useState('all')
+  const [selectedGovernorate, setSelectedGovernorate] = useState('')
 
   useEffect(() => {
     async function loadStations() {
@@ -26,6 +27,11 @@ function AllStation() {
 let filteredStations = stations.filter((station) =>
   station.name.toLowerCase().includes(search.toLowerCase())
 )
+if (selectedGovernorate !== '') {
+  filteredStations = filteredStations.filter(
+    (station) => station.Governorate === selectedGovernorate
+  )
+}
 if (selectedFilter !== 'all') {
   filteredStations = filteredStations.filter((station) =>
     station.services?.some(
@@ -44,6 +50,16 @@ if (selectedFilter !== 'all') {
         onChange={(e) => setSearch(e.target.value)}
       />
       <div>
+        <select
+  value={selectedGovernorate}
+  onChange={(e) => setSelectedGovernorate(e.target.value)}
+>
+             <option value="">all Governorate</option>
+           <option value="Capital">Capital</option>
+         <option value="Northern">Northern</option>
+         <option value="Southern">Southern</option>
+         <option value="Muharraq">Muharraq</option>
+         </select>
         <button onClick={() => setSelectedFilter('ATM')}>
           ATM
         </button>

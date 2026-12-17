@@ -13,7 +13,20 @@ const [rating, setRating] = useState(5);
 const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
- 
+   const allServices = [
+    "ATM",
+    "Repair Workshop",
+    "Commercial Shops"
+  ];
+
+  const allFuelTypes = [
+    "Premium",
+    "Jayyid",
+    "Diesel",
+    "Super",
+    "Kerosene",
+    "Special"
+  ];
 
   const { stationId } = useParams();
   const navigate = useNavigate();
@@ -143,35 +156,37 @@ async function handleCreateReview(event) {
       <h2>Services</h2>
 
       <div className="station-info">
-        {services.length > 0 ? (
-          services.map((service) => (
-            <div className="info-card" key={service._id}>
-              <h3>{service.name}</h3>
-              <p>
-                {service.available ? "Available" : "Unavailable"}
-              </p>
+        {allServices.map((service) => {
+          const serviceData = services.find(
+            (item) => item.name === service
+          );
+          const isServiceAvailable = Boolean(serviceData?.available);
+
+          return (
+            <div className="info-card" key={service}>
+              <h3>{service}</h3>
+              <p>{isServiceAvailable ? "Available" : "Unavailable"}</p>
             </div>
-          ))
-        ) : (
-          <p>No services available</p>
-        )}
+          );
+        })}
       </div>
 
       <h2>Fuel Types</h2>
 
       <div className="station-info">
-        {fuelTypes.length > 0 ? (
-          fuelTypes.map((fuel) => (
-            <div className="info-card" key={fuel._id}>
-              <h3>{fuel.name}</h3>
-              <p>
-                {fuel.available ? "Available" : "Unavailable"}
-              </p>
+        {allFuelTypes.map((fuel) => {
+          const fuelData = fuelTypes.find(
+            (item) => item.name === fuel
+          );
+          const isFuelAvailable = Boolean(fuelData?.available);
+
+          return (
+            <div className="info-card" key={fuel}>
+              <h3>{fuel}</h3>
+              <p>{isFuelAvailable ? "Available" : "Unavailable"}</p>
             </div>
-          ))
-        ) : (
-          <p>No fuel types available</p>
-        )}
+          );
+        })}
       </div>
 
       <h2>Reviews</h2>

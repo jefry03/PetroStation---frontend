@@ -15,7 +15,7 @@ function CreateStation() {
         latitude: "",
         longitude: "",
         openingHours: "",
-        image: "",
+        image: null,
         services: [],
         fuelTypes: []
     });
@@ -43,17 +43,18 @@ function CreateStation() {
     async function handleSubmit(event) {
         event.preventDefault();
 
-        const stationData = {
-            name: formData.name,
-            Governorate: formData.Governorate,
-            Street: formData.Street,
-            area: formData.area,
-            block: Number(formData.block),
-            latitude: Number(formData.latitude),
-            longitude: Number(formData.longitude),
-            openingHours: formData.openingHours ,
-            image: formData.image
-        };
+      const stationData = new FormData();
+
+stationData.append('name', formData.name);
+stationData.append('Governorate', formData.Governorate);
+stationData.append('Street', formData.Street);
+stationData.append('area', formData.area);
+stationData.append('block', formData.block);
+stationData.append('latitude', formData.latitude);
+stationData.append('longitude', formData.longitude);
+if (formData.image) {
+    stationData.append('image', formData.image);
+}
 
         const response = await createStation(stationData);
         const stationId = response._id;
@@ -149,7 +150,19 @@ function CreateStation() {
                     value={formData.openingHours}
                     onChange={handleChange}
                 />
-
+                <label htmlFor="image">Station Image:</label>
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/*"
+                    onChange={(event) => {
+                        setFormData({
+                            ...formData,
+                            image: event.target.files[0]
+                        })
+                    }}
+                />
                 <h2>Services:</h2>
 
                 {["ATM", "Repair Workshop", "Commercial Shops"].map(service => (

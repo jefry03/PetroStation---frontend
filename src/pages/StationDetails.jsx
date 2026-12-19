@@ -96,7 +96,17 @@ async function handleCreateReview(event) {
     <main className="station-details">
 
       <button onClick={() => navigate("/stations")}>Back to Stations</button>
-       <button onClick={handleDelete}>Delete Station</button>
+       {user?.role === "admin" && (
+    <>
+        <button onClick={handleDelete}>
+            Delete Station
+        </button>
+
+        <button onClick={() => navigate(`/stations/${stationId}/update`)}>
+            Edit Station
+        </button>
+    </>
+)}
       <h1>{station.name}</h1>
       {station.image && (
   <img
@@ -240,6 +250,7 @@ async function handleCreateReview(event) {
           Edit
         </button>
         <button>Delete</button>
+        
     </>
 )}
       </div>

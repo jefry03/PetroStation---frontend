@@ -14,6 +14,7 @@ function Navbar() {
        {user.role === 'admin' && (
           <Link to='/stations/create'>Create Station</Link>
           )}
+          <Link to='/fuel-calculator'>fuel-calculator</Link>
       <button onClick={logout}>Sign Out</button>
       </>) : 
       (<>

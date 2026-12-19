@@ -10,6 +10,7 @@ import StationDetails from "./pages/StationDetails"
 import CreateStation from "./pages/CreateStation";
 import UpdateStation from "./pages/UpdateStation";
 import EditReview from "./pages/EditReview";
+import FuelCalculator from "./pages/FuelCalculator";
 function App() {
   return (
     <div>
@@ -25,6 +26,7 @@ function App() {
         <Route path="/stations/:stationId" element={<ProtectedRoute>< StationDetails /></ProtectedRoute>} />
         <Route path="/stations/create" element={<CreateStation />} />
         <Route path="/reviews/:ReviewId/edit"element={<ProtectedRoute><EditReview /></ProtectedRoute>}/>
+        <Route path="/fuel-calculator" element={<FuelCalculator />} />
 
 
       </Routes>

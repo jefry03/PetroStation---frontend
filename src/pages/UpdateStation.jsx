@@ -90,18 +90,19 @@ function UpdateStation() {
     async function handleSubmit(event) {
         event.preventDefault();
 
-        const stationData = {
-            name: formData.name,
-            Governorate: formData.Governorate,
-            Street: formData.Street,
-            area: formData.area,
-            block: Number(formData.block),
-            latitude: Number(formData.latitude),
-            longitude: Number(formData.longitude),
-            openingHours: formData.openingHours
-            ,
-            image: formData.image
-        };
+        const stationData = new FormData();
+        stationData.append('name', formData.name);
+        stationData.append('Governorate', formData.Governorate);
+        stationData.append('Street', formData.Street);
+        stationData.append('area', formData.area);
+        stationData.append('block', Number(formData.block));
+        stationData.append('latitude', Number(formData.latitude));
+        stationData.append('longitude', Number(formData.longitude));
+        stationData.append('openingHours', formData.openingHours);
+
+        if (formData.image instanceof File) {
+            stationData.append('image', formData.image);
+        }
 
         await updateStation(stationId, stationData);
 
@@ -205,6 +206,31 @@ function UpdateStation() {
                     name="openingHours"
                     value={formData.openingHours}
                     onChange={handleChange}
+                />
+                {formData.image && (
+                    <img
+                        src={
+                            typeof formData.image === "string"
+                                ? `http://localhost:3000${formData.image}`
+                                : URL.createObjectURL(formData.image)
+                        }
+                        alt={formData.name}
+                        width="200"
+                    />
+                )}
+
+                <label htmlFor="image">Station Image:</label>
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/*"
+                    onChange={(event) => {
+                        setFormData({
+                            ...formData,
+                            image: event.target.files[0]
+                        })
+                    }}
                 />
 
                 <h2>Services</h2>

@@ -78,6 +78,14 @@ if (selectedFilter !== 'all') {
       </div>
       {filteredStations.map((oneStation) => (
         <div key={oneStation._id}>
+           {oneStation.image && (
+      <img
+        src={`http://localhost:3000${oneStation.image}`}
+        alt={oneStation.name}
+        width="300"
+        height="200"
+      />
+    )}
           <p>Name: {oneStation.name}</p>
           <Link to={`/stations/${oneStation._id}`}>Details</Link>
         </div>

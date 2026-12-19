@@ -13,9 +13,9 @@ function AllStation() {
       try {
         console.log('test')
         const stationResponse = await getAllStations()
-         for (let station of stationResponse) {
-      station.services = await getServicesByStation(station._id)
-    }
+        for (let station of stationResponse) {
+          station.services = await getServicesByStation(station._id)
+        }
         setStations(stationResponse)
       } catch (err) {
         console.error(err)
@@ -24,24 +24,24 @@ function AllStation() {
 
     loadStations()
   }, [])
-let filteredStations = stations.filter((station) =>
-  station.name.toLowerCase().includes(search.toLowerCase())
-)
-if (selectedGovernorate !== '') {
-  filteredStations = filteredStations.filter(
-    (station) => station.Governorate === selectedGovernorate
+  let filteredStations = stations.filter((station) =>
+    station.name.toLowerCase().includes(search.toLowerCase())
   )
-}
-if (selectedFilter !== 'all') {
-  filteredStations = filteredStations.filter((station) =>
-    station.services?.some(
-      (service) =>
-        service.name === selectedFilter && service.available
+  if (selectedGovernorate !== '') {
+    filteredStations = filteredStations.filter(
+      (station) => station.Governorate === selectedGovernorate
     )
-  )
-}
+  }
+  if (selectedFilter !== 'all') {
+    filteredStations = filteredStations.filter((station) =>
+      station.services?.some(
+        (service) =>
+          service.name === selectedFilter && service.available
+      )
+    )
+  }
   return (
-    <div>
+    <div className="all-stations-page">
       <h1>all station</h1>
       <input
         type="text"
@@ -51,15 +51,15 @@ if (selectedFilter !== 'all') {
       />
       <div>
         <select
-  value={selectedGovernorate}
-  onChange={(e) => setSelectedGovernorate(e.target.value)}
->
-             <option value="">all Governorate</option>
-           <option value="Capital">Capital</option>
-         <option value="Northern">Northern</option>
-         <option value="Southern">Southern</option>
-         <option value="Muharraq">Muharraq</option>
-         </select>
+          value={selectedGovernorate}
+          onChange={(e) => setSelectedGovernorate(e.target.value)}
+        >
+          <option value="">all Governorate</option>
+          <option value="Capital">Capital</option>
+          <option value="Northern">Northern</option>
+          <option value="Southern">Southern</option>
+          <option value="Muharraq">Muharraq</option>
+        </select>
         <button onClick={() => setSelectedFilter('ATM')}>
           ATM
         </button>
@@ -76,20 +76,24 @@ if (selectedFilter !== 'all') {
           Show All
         </button>
       </div>
+      <div className="stations-container">
       {filteredStations.map((oneStation) => (
-        <div key={oneStation._id}>
-           {oneStation.image && (
-      <img
-        src={`http://localhost:3000${oneStation.image}`}
-        alt={oneStation.name}
-        width="300"
-        height="200"
-      />
-    )}
-          <p>Name: {oneStation.name}</p>
-          <Link to={`/stations/${oneStation._id}`}>Details</Link>
+        <div className="station-card" key={oneStation._id}>
+          {oneStation.image && (
+            <img
+              src={`http://localhost:3000${oneStation.image}`}
+              alt={oneStation.name}
+              className="station-image"
+            />
+          )}
+          <div className="station-info">
+          <h3>Name: {oneStation.name}</h3>
+          <Link className="details-button"
+            to={`/stations/${oneStation._id}`}>Details</Link>
+          </div>
         </div>
       ))}
+    </div>
     </div>
   )
 }

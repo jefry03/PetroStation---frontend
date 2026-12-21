@@ -4,6 +4,8 @@ import { useState } from "react";
 function FuelCalculator() {
     const [fuelType, setFuelType] = useState("Jayyid");
     const [liters, setLiters] = useState("");
+    const [amount, setAmount] = useState("");
+
 
     const fuelPrices = {
         Jayyid: 0.218,
@@ -11,6 +13,7 @@ function FuelCalculator() {
         Super: 0.378,
         Diesel: 0.245
     };
+    const totalLiters = Number(amount) / fuelPrices[fuelType];
 
     const totalCost = Number(liters) * fuelPrices[fuelType];
 
@@ -46,6 +49,24 @@ function FuelCalculator() {
                     ? totalCost.toFixed(3) + " BHD"
                     : "0.000 BHD"}
             </h2>
+            <hr />
+
+            <label>Amount (BHD):</label>
+            <input
+                type="number"
+                min="0"
+                step="any"
+                value={amount}
+                onChange={(event) => setAmount(event.target.value)}
+                placeholder="Enter amount in BHD"
+            />
+
+            <h2>
+                Total Liters: {Number(amount) > 0
+                    ? totalLiters.toFixed(2) + " Liters"
+                    : "0.00 Liters"}
+            </h2>
+
         </div>
     );
 }

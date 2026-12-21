@@ -60,19 +60,19 @@ function AllStation() {
           <option value="Southern">Southern</option>
           <option value="Muharraq">Muharraq</option>
         </select>
-        <button onClick={() => setSelectedFilter('ATM')}>
+        <button className={selectedFilter === 'ATM' ? 'active' : ''} onClick={() => setSelectedFilter('ATM')}>
           ATM
         </button>
 
-        <button onClick={() => setSelectedFilter('Repair Workshop')}>
+        <button  className={selectedFilter === 'Repair Workshop' ? 'active' : ''}onClick={() => setSelectedFilter('Repair Workshop')}>
           Repair Workshop
         </button>
 
-        <button onClick={() => setSelectedFilter('Commercial Shops')}>
+        <button className={selectedFilter === 'Commercial Shops' ? 'active' : ''} onClick={() => setSelectedFilter('Commercial Shops')}>
           Commercial Shops
         </button>
 
-        <button onClick={() => setSelectedFilter('all')}>
+        <button className={selectedFilter === 'all' ? 'active' : ''} onClick={() => setSelectedFilter('all')}>
           Show All
         </button>
       </div>

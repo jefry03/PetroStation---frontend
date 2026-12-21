@@ -716,3 +716,16 @@ button.active {
         align-items: flex-start;
     }
 }
+.filter-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 15px 0 25px;
+}
+
+.filter-buttons button.active {
+    background: var(--main-hover);
+    border: 2px solid #B5A4FF;
+    box-shadow: 0 0 14px rgba(118, 85, 232, 0.5);
+    transform: translateY(-2px);
+}

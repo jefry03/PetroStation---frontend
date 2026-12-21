@@ -110,11 +110,11 @@ const fuelImages = {
       <button onClick={() => navigate("/stations")}>Back to Stations</button>
       {user?.role === "admin" && (
         <>
-          <button onClick={handleDelete}>
+          <button className="delete-button" onClick={handleDelete}>
             Delete Station
           </button>
 
-          <button onClick={() => navigate(`/stations/${stationId}/update`)}>
+          <button className="edit-button" onClick={() => navigate(`/stations/${stationId}/update`)}>
             Edit Station
           </button>
         </>
@@ -124,13 +124,12 @@ const fuelImages = {
         <img
           src={`http://localhost:3000${station.image}`}
           alt={station.name}
-          width="100%"
-          height="300"
+          
         />
       )}
       <p>Station Information</p>
 
-      <div className="station-info">
+      <div className="station-info general-info">
 
         <div className="info-card">
           <h3>Governorate</h3>
@@ -184,7 +183,7 @@ const fuelImages = {
       )}
       <h2>Services</h2>
 
-      <div className="station-info">
+      <div className="station-info services-grid">
         {allServices.map((service) => {
           const serviceData = services.find(
             (item) => item.name === service
@@ -196,36 +195,43 @@ const fuelImages = {
             <div className="info-card" key={service}>
                 <img src={imageSrc} alt={service} className="service-icon" />
               <h3>{service}</h3>
-              <p>{isServiceAvailable ? "Available" : "Unavailable"}</p>
+                <span className={isServiceAvailable ? "availability available" : "availability unavailable"}>
+          {isServiceAvailable ? "✓ Available" : "✕ Unavailable"}
+        </span>
             </div>
           );
         })}
       </div>
 
-      <h2>Fuel Types</h2>
+<h2>Fuel Types</h2>
 
-      <div className="station-info">
-        {allFuelTypes.map((fuel) => {
-          const fuelData = fuelTypes.find(
-            (item) => item.name === fuel
-          );
-          const isFuelAvailable = Boolean(fuelData?.available);
+<div className="station-info fuel-grid">
+  {allFuelTypes.map((fuel) => {
+    const fuelData = fuelTypes.find(
+      (item) => item.name === fuel
+    );
 
-          return (
-            <div className="info-card" key={fuel}>
-              <h3>{fuel}</h3>
-              <p>{isFuelAvailable ? "Available" : "Unavailable"}</p>
-              {fuelImages[fuel] && (
-                <img
-                  src={fuelImages[fuel]}
-                  alt={fuel}
-                  className="fuel-icon"
-                />
-              )}
-            </div>
-          );
-        })}
+    const isFuelAvailable = Boolean(fuelData?.available);
+
+    return (
+      <div className="info-card service-card" key={fuel}>
+        {fuelImages[fuel] && (
+          <img
+            src={fuelImages[fuel]}
+            alt={fuel}
+            className="fuel-icon"
+          />
+        )}
+
+        <h3>{fuel}</h3>
+
+        <span className={isFuelAvailable ? "availability available" : "availability unavailable"}>
+          {isFuelAvailable ? "✓ Available" : "✕ Unavailable"}
+        </span>
       </div>
+    );
+  })}
+</div>
 
       <h2>Reviews</h2>
       <h2>Add Review</h2>

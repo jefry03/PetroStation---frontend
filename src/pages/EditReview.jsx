@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import {getReviewById,updateReview} from "../services/allReviewsService";
+import { getReviewById, updateReview } from "../services/allReviewsService";
 
 function EditReview() {
     const [formData, setFormData] = useState({
@@ -52,20 +52,22 @@ function EditReview() {
             <h1>Edit Review</h1>
 
             <form onSubmit={handleSubmit}>
-                <label htmlFor="rating">Rating:</label>
 
-                <select
-                    id="rating"
-                    name="rating"
-                    value={formData.rating}
-                    onChange={handleChange}
-                >
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                </select>
+                <div className="rating-stars">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                        <span
+                            key={star}
+                            onClick={() => setFormData({
+                                ...formData,
+                                rating: star
+                            })}
+                            className={star <= formData.rating ? "active" : ""}
+                           
+                        >
+                            ★
+                        </span>
+                    ))}
+                </div>
 
                 <label htmlFor="comment">Comment:</label>
 

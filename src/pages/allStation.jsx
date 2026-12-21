@@ -42,7 +42,7 @@ function AllStation() {
   }
   return (
     <div className="all-stations-page">
-      <h1>all station</h1>
+      <h1>all stations</h1>
       <input
         type="text"
         placeholder="Search station..."

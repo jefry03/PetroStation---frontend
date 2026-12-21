@@ -123,3 +123,24 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+.rating-stars {
+    display: flex;
+    gap: 8px;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.rating-stars span {
+    color: #777;
+    transition: 0.2s;
+}
+
+.rating-stars span.active {
+    color: #F5B82E;
+}
+
+.rating-stars {
+    color: #F5B82E;
+    font-size: 24px;
+    letter-spacing: 3px;
+}

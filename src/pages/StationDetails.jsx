@@ -1,7 +1,7 @@
 
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
-import { getStationById, getServicesByStation, getFuelTypesByStation ,  getReviewsByStation , deleteStation } from "../services/allStationService";
+import { getStationById, getServicesByStation, getFuelTypesByStation, getReviewsByStation, deleteStation } from "../services/allStationService";
 import { getAllReviews, createReview } from "../services/allReviewsService";
 import { useAuth } from "../context/AuthContext";
 function StationDetails() {
@@ -9,11 +9,11 @@ function StationDetails() {
   const [services, setServices] = useState([]);
   const [fuelTypes, setFuelTypes] = useState([]);
   const [reviews, setReviews] = useState([]);
-const [rating, setRating] = useState(5);
-const [comment, setComment] = useState("");
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-   const allServices = [
+  const allServices = [
     "ATM",
     "Repair Workshop",
     "Commercial Shops"
@@ -27,35 +27,39 @@ const [comment, setComment] = useState("");
     "Kerosene",
     "Special"
   ];
-
+  const serviceImages = {
+  "ATM": "/public/css/images/atm.png",
+  "Repair Workshop": "/public/css/images/garage.png",
+  "Commercial Shops": "/public/css/images/shop.png",
+};
   const { stationId } = useParams();
   const navigate = useNavigate();
-   const { user } = useAuth();
+  const { user } = useAuth();
   async function handleDelete() {
-  const confirmDelete = window.confirm("Are you sure you want to delete this station?");
-  if (confirmDelete) {
-    await deleteStation(stationId);
-    navigate("/stations");
+    const confirmDelete = window.confirm("Are you sure you want to delete this station?");
+    if (confirmDelete) {
+      await deleteStation(stationId);
+      navigate("/stations");
+    }
   }
-}
-async function handleCreateReview(event) {
-  event.preventDefault();
+  async function handleCreateReview(event) {
+    event.preventDefault();
 
-  try {
-    const newReview = await createReview(stationId, {
-      rating: Number(rating),
-      comment: comment
-    });
+    try {
+      const newReview = await createReview(stationId, {
+        rating: Number(rating),
+        comment: comment
+      });
 
-    setReviews([...reviews, newReview]);
-    setRating(5);
-    setComment("");
+      setReviews([...reviews, newReview]);
+      setRating(0);
+      setComment("");
 
-  } catch (err) {
-    console.error(err);
-    setError("Failed to create review");
+    } catch (err) {
+      console.error(err);
+      setError("Failed to create review");
+    }
   }
-}
   useEffect(() => {
     async function loadStation() {
       try {
@@ -68,7 +72,7 @@ async function handleCreateReview(event) {
         setStation(response);
         setServices(servicesResponse);
         setFuelTypes(fuelResponse);
-       
+
       } catch (err) {
         console.error(err);
         setError("Failed to load station details");
@@ -96,26 +100,26 @@ async function handleCreateReview(event) {
     <main className="station-details">
 
       <button onClick={() => navigate("/stations")}>Back to Stations</button>
-       {user?.role === "admin" && (
-    <>
-        <button onClick={handleDelete}>
+      {user?.role === "admin" && (
+        <>
+          <button onClick={handleDelete}>
             Delete Station
-        </button>
+          </button>
 
-        <button onClick={() => navigate(`/stations/${stationId}/update`)}>
+          <button onClick={() => navigate(`/stations/${stationId}/update`)}>
             Edit Station
-        </button>
-    </>
-)}
+          </button>
+        </>
+      )}
       <h1>{station.name}</h1>
       {station.image && (
-  <img
-    src={`http://localhost:3000${station.image}`}
-    alt={station.name}
-    width="100%"
-    height="300"
-  />
-)}
+        <img
+          src={`http://localhost:3000${station.image}`}
+          alt={station.name}
+          width="100%"
+          height="300"
+        />
+      )}
       <p>Station Information</p>
 
       <div className="station-info">
@@ -148,28 +152,28 @@ async function handleCreateReview(event) {
       </div>
       <h2>Station Location</h2>
 
-{station.latitude != null && station.longitude != null ? (
-  <>
-    <iframe
-      title="Station Location"
-      width="100%"
-      height="350"
-      src={`https://www.google.com/maps?q=${station.latitude},${station.longitude}&z=15&output=embed`}
-      allowFullScreen
-      loading="lazy"
-    />
+      {station.latitude != null && station.longitude != null ? (
+        <>
+          <iframe
+            title="Station Location"
+            width="100%"
+            height="350"
+            src={`https://www.google.com/maps?q=${station.latitude},${station.longitude}&z=15&output=embed`}
+            allowFullScreen
+            loading="lazy"
+          />
 
-    <a
-      href={`https://www.google.com/maps/dir/?api=1&destination=${station.latitude},${station.longitude}`}
-      target="_blank"
-      rel="noreferrer"
-    >
-      Get Directions
-    </a>
-  </>
-) : (
-  <p>Location not available</p>
-)}
+          <a
+            href={`https://www.google.com/maps/dir/?api=1&destination=${station.latitude},${station.longitude}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get Directions
+          </a>
+        </>
+      ) : (
+        <p>Location not available</p>
+      )}
       <h2>Services</h2>
 
       <div className="station-info">
@@ -178,9 +182,11 @@ async function handleCreateReview(event) {
             (item) => item.name === service
           );
           const isServiceAvailable = Boolean(serviceData?.available);
-
+           const imageSrc = serviceImages[service] || defaultImage;
           return (
+            
             <div className="info-card" key={service}>
+                <img src={imageSrc} alt={service} className="service-icon" />
               <h3>{service}</h3>
               <p>{isServiceAvailable ? "Available" : "Unavailable"}</p>
             </div>
@@ -209,56 +215,60 @@ async function handleCreateReview(event) {
       <h2>Reviews</h2>
       <h2>Add Review</h2>
 
-<form onSubmit={handleCreateReview}>
-  <label>Rating:</label>
+      <form onSubmit={handleCreateReview}>
+        <label>Rating:</label>
 
-  <select
-    value={rating}
-    onChange={(event) => setRating(event.target.value)}
-  >
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-    <option value="5">5</option>
-  </select>
+        <div className="rating-stars">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <span
+              key={star}
+              onClick={() => setRating(star)}
+              className={star <= rating ? "active" : ""}
+            >
+              ★
+            </span>
+          ))}
+        </div>
 
-  <label>Comment:</label>
+        <label>Comment:</label>
 
-  <textarea
-    value={comment}
-    onChange={(event) => setComment(event.target.value)}
-  />
+        <textarea
+          value={comment}
+          onChange={(event) => setComment(event.target.value)}
+        />
 
-  <button type="submit">Submit Review</button>
-</form>
+        <button type="submit">Submit Review</button>
+      </form>
 
-<div className="station-info">
-  {reviews.length > 0 ? (
-    reviews.map((review) => (
-      <div className="info-card" key={review._id}>
-        <h3>{review.user?.username || "Unknown User"}</h3>
+      <div className="station-info">
+        {reviews.length > 0 ? (
+          reviews.map((review) => (
+            <div className="info-card" key={review._id}>
+              <h3>{review.user?.username || "Unknown User"}</h3>
 
-        <p>{(review.rating)}</p>
+              <div className="rating-stars">
+                {"★".repeat(review.rating)}
+                {"☆".repeat(5 - review.rating)}
+              </div>
 
-        <p>{review.comment || "No comment"}</p>
-        {review.user?._id === user?._id && (
-    <>
-        <button
-          onClick={() => navigate(`/reviews/${review._id}/edit`)}
-        >
-          Edit
-        </button>
-        <button>Delete</button>
-        
-    </>
-)}
+              <p>{review.comment || "No comment"}</p>
+              {review.user?._id === user?._id && (
+                <>
+                  <button
+                    onClick={() => navigate(`/reviews/${review._id}/edit`)}
+                  >
+                    Edit
+                  </button>
+                  <button>Delete</button>
+
+                </>
+              )}
+            </div>
+          ))
+        ) : (
+          <p>No reviews available</p>
+        )}
       </div>
-    ))
-  ) : (
-    <p>No reviews available</p>
-  )}
-</div>
     </main>
   );
 }

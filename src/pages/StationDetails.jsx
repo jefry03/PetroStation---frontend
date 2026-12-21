@@ -32,6 +32,14 @@ function StationDetails() {
   "Repair Workshop": "/public/css/images/garage.png",
   "Commercial Shops": "/public/css/images/shop.png",
 };
+const fuelImages = {
+  Premium: "/public/css/images/red.jpeg",
+  Jayyid: "/public/css/images/yellow.jpeg",
+  Diesel: "/public/css//images/green.jpeg",
+  Super: "/images/golden-yellow.jpeg",
+  Kerosene: "/images/kerosene.png",
+  Special: "/images/special.png",
+};
   const { stationId } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -207,6 +215,13 @@ function StationDetails() {
             <div className="info-card" key={fuel}>
               <h3>{fuel}</h3>
               <p>{isFuelAvailable ? "Available" : "Unavailable"}</p>
+              {fuelImages[fuel] && (
+                <img
+                  src={fuelImages[fuel]}
+                  alt={fuel}
+                  className="fuel-icon"
+                />
+              )}
             </div>
           );
         })}

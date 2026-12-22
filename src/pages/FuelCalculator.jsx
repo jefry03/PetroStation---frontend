@@ -46,10 +46,12 @@ function FuelCalculator() {
                         <br />
 
             <label>Currency:</label>
+           
             <select
                 value={currency}
                 onChange={(event) => setCurrency(event.target.value)}
             >
+                 
                 <option value="BHD">BHD</option>
                 <option value="SAR">SAR</option>
                 <option value="AED">AED</option>
@@ -57,7 +59,7 @@ function FuelCalculator() {
                 <option value="QAR">QAR</option>
                 <option value="OMR">OMR</option>
             </select>
-
+             <img src="/public/css/images/exchange.png" className="service-icon"></img>
             <br />
 
             <label>Liters:</label>
@@ -69,7 +71,7 @@ function FuelCalculator() {
                 onChange={(event) => setLiters(event.target.value)}
                 placeholder="Enter liters"
             />
-
+             <img src="/public/css/images/liters.png" className="service-icon"></img>
             <h2>
                 Total Cost: {Number(liters) > 0
                     ? totalCost.toFixed(3) + " " + currency

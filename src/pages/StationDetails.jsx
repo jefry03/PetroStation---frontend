@@ -33,12 +33,12 @@ function StationDetails() {
   "Commercial Shops": "/public/css/images/shop.png",
 };
 const fuelImages = {
-  Premium: "/public/css/images/red.jpeg",
-  Jayyid: "/public/css/images/yellow.jpeg",
-  Diesel: "/public/css//images/green.jpeg",
-  Super: "/images/golden-yellow.jpeg",
-  Kerosene: "/images/kerosene.png",
-  Special: "/images/special.png",
+  Premium: "/public/css/images/mumtaz.png",
+  Jayyid: "/public/css/images/jayyid.png",
+  Diesel: "/public/css//images/diesl.png",
+  Super: "/public/css/images/super.png",
+  Kerosene: "/public/css/images/kerosene.png",
+  Special: "/public/css/images/special.png"
 };
   const { stationId } = useParams();
   const navigate = useNavigate();

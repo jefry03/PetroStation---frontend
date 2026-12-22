@@ -88,6 +88,9 @@ function AllStation() {
           )}
           <div className="station-info">
           <h3>Name: {oneStation.name}</h3>
+              {oneStation.openingHours === "24/24" && (
+        <span className="open-24">Open 24/24</span>
+    )}
           <Link className="details-button"
             to={`/stations/${oneStation._id}`}>Details</Link>
           </div>

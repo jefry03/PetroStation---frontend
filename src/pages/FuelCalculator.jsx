@@ -3,6 +3,7 @@ import { useState } from "react";
 
 function FuelCalculator() {
     const [fuelType, setFuelType] = useState("Jayyid");
+    const [currency, setCurrency] = useState("BHD");
     const [liters, setLiters] = useState("");
     const [amount, setAmount] = useState("");
 
@@ -13,6 +14,15 @@ function FuelCalculator() {
         Super: 0.378,
         Diesel: 0.245
     };
+      const currencyMultiplier = {
+        BHD: 1,
+        SAR: 9.95,
+        AED: 9.74,
+        KWD: 0.815,
+        QAR: 9.66,
+        OMR: 1.021
+    };
+    
     const totalLiters = Number(amount) / fuelPrices[fuelType];
 
     const totalCost = Number(liters) * fuelPrices[fuelType];
@@ -33,6 +43,22 @@ function FuelCalculator() {
             </select>
 
             <br />
+                        <br />
+
+            <label>Currency:</label>
+            <select
+                value={currency}
+                onChange={(event) => setCurrency(event.target.value)}
+            >
+                <option value="BHD">BHD</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+                <option value="KWD">KWD</option>
+                <option value="QAR">QAR</option>
+                <option value="OMR">OMR</option>
+            </select>
+
+            <br />
 
             <label>Liters:</label>
             <input
@@ -46,19 +72,19 @@ function FuelCalculator() {
 
             <h2>
                 Total Cost: {Number(liters) > 0
-                    ? totalCost.toFixed(3) + " BHD"
-                    : "0.000 BHD"}
+                    ? totalCost.toFixed(3) + " " + currency
+                    : "0.000 " + currency}
             </h2>
             <hr />
 
-            <label>Amount (BHD):</label>
+            <label>Amount (currency):</label>
             <input
                 type="number"
                 min="0"
                 step="any"
                 value={amount}
                 onChange={(event) => setAmount(event.target.value)}
-                placeholder="Enter amount in BHD"
+                 placeholder={`Enter amount in ${currency}`}
             />
 
             <h2>

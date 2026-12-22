@@ -29,7 +29,9 @@ function FuelCalculator() {
 
     return (
         <div>
+             <img src="/public/css/images/calculator.png" className="service-icon"></img>
             <h1>Fuel Cost Calculator</h1>
+            
 
             <label>Fuel Type:</label>
             <select

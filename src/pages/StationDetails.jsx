@@ -37,7 +37,7 @@ const fuelImages = {
   Jayyid: "/public/css/images/jayyid.png",
   Diesel: "/public/css//images/diesl.png",
   Super: "/public/css/images/super.png",
-  Kerosene: "/public/css/images/kerosene.png",
+  Kerosene: "/public/css/images/keresone.png",
   Special: "/public/css/images/special.png"
 };
   const { stationId } = useParams();

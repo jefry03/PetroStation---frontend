@@ -2,7 +2,7 @@
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 import { getStationById, getServicesByStation, getFuelTypesByStation, getReviewsByStation, deleteStation } from "../services/allStationService";
-import { getAllReviews, createReview } from "../services/allReviewsService";
+import { getAllReviews, createReview, deleteReview } from "../services/allReviewsService";
 import { useAuth } from "../context/AuthContext";
 function StationDetails() {
   const [station, setStation] = useState(null);
@@ -20,26 +20,26 @@ function StationDetails() {
   ];
 
   const allFuelTypes = [
-    "Premium",
+    "mumtaz",
     "Jayyid",
     "Diesel",
     "Super",
     "Kerosene",
-    "Special"
+    "private"
   ];
   const serviceImages = {
-  "ATM": "/public/css/images/atm.png",
-  "Repair Workshop": "/public/css/images/garage.png",
-  "Commercial Shops": "/public/css/images/shop.png",
-};
-const fuelImages = {
-  Premium: "/public/css/images/mumtaz.png",
-  Jayyid: "/public/css/images/jayyid.png",
-  Diesel: "/public/css//images/diesl.png",
-  Super: "/public/css/images/super.png",
-  Kerosene: "/public/css/images/keresone.png",
-  Special: "/public/css/images/special.png"
-};
+    "ATM": "/public/css/images/atm.png",
+    "Repair Workshop": "/public/css/images/garage.png",
+    "Commercial Shops": "/public/css/images/shop.png",
+  };
+  const fuelImages = {
+    mumtaz: "/public/css/images/mumtaz.png",
+    Jayyid: "/public/css/images/jayyid.png",
+    Diesel: "/public/css//images/diesl.png",
+    Super: "/public/css/images/super.png",
+    Kerosene: "/public/css/images/keresone.png",
+    private: "/public/css/images/special.png"
+  };
   const { stationId } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -50,6 +50,21 @@ const fuelImages = {
       navigate("/stations");
     }
   }
+
+  async function handleDeleteReview(reviewId) {
+    const confirmDelete = window.confirm("Are you sure you want to delete this review?");
+
+    if (confirmDelete) {
+      try {
+        await deleteReview(reviewId);
+        setReviews(reviews.filter((review) => review._id !== reviewId));
+      } catch (err) {
+        console.error(err);
+        setError("Failed to delete review");
+      }
+    }
+  }
+
   async function handleCreateReview(event) {
     event.preventDefault();
 
@@ -62,12 +77,12 @@ const fuelImages = {
       setReviews([...reviews, newReview]);
       setRating(0);
       setComment("");
-
     } catch (err) {
       console.error(err);
       setError("Failed to create review");
     }
   }
+
   useEffect(() => {
     async function loadStation() {
       try {
@@ -124,7 +139,7 @@ const fuelImages = {
         <img
           src={`http://localhost:3000${station.image}`}
           alt={station.name}
-          
+
         />
       )}
       <p>Station Information</p>
@@ -189,49 +204,49 @@ const fuelImages = {
             (item) => item.name === service
           );
           const isServiceAvailable = Boolean(serviceData?.available);
-           const imageSrc = serviceImages[service] || defaultImage;
+          const imageSrc = serviceImages[service] || defaultImage;
           return (
-            
+
             <div className="info-card" key={service}>
-                <img src={imageSrc} alt={service} className="service-icon" />
+              <img src={imageSrc} alt={service} className="service-icon" />
               <h3>{service}</h3>
-                <span className={isServiceAvailable ? "availability available" : "availability unavailable"}>
-          {isServiceAvailable ? "✓ Available" : "✕ Unavailable"}
-        </span>
+              <span className={isServiceAvailable ? "availability available" : "availability unavailable"}>
+                {isServiceAvailable ? "✓ Available" : "✕ Unavailable"}
+              </span>
             </div>
           );
         })}
       </div>
 
-<h2>Fuel Types</h2>
+      <h2>Fuel Types</h2>
 
-<div className="station-info fuel-grid">
-  {allFuelTypes.map((fuel) => {
-    const fuelData = fuelTypes.find(
-      (item) => item.name === fuel
-    );
+      <div className="station-info fuel-grid">
+        {allFuelTypes.map((fuel) => {
+          const fuelData = fuelTypes.find(
+            (item) => item.name === fuel
+          );
 
-    const isFuelAvailable = Boolean(fuelData?.available);
+          const isFuelAvailable = Boolean(fuelData?.available);
 
-    return (
-      <div className="info-card service-card" key={fuel}>
-        {fuelImages[fuel] && (
-          <img
-            src={fuelImages[fuel]}
-            alt={fuel}
-            className="fuel-icon"
-          />
-        )}
+          return (
+            <div className="info-card service-card" key={fuel}>
+              {fuelImages[fuel] && (
+                <img
+                  src={fuelImages[fuel]}
+                  alt={fuel}
+                  className="fuel-icon"
+                />
+              )}
 
-        <h3>{fuel}</h3>
+              <h3>{fuel}</h3>
 
-        <span className={isFuelAvailable ? "availability available" : "availability unavailable"}>
-          {isFuelAvailable ? "✓ Available" : "✕ Unavailable"}
-        </span>
+              <span className={isFuelAvailable ? "availability available" : "availability unavailable"}>
+                {isFuelAvailable ? "✓ Available" : "✕ Unavailable"}
+              </span>
+            </div>
+          );
+        })}
       </div>
-    );
-  })}
-</div>
 
       <h2>Reviews</h2>
       <h2>Add Review</h2>
@@ -280,8 +295,9 @@ const fuelImages = {
                   >
                     Edit
                   </button>
-                  <button>Delete</button>
-
+                <button onClick={() => handleDeleteReview(review._id)}>
+    Delete
+</button>
                 </>
               )}
             </div>

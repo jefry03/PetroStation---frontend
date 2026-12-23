@@ -2,6 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { getAllStations } from "../services/allStationService"
 import { Link } from 'react-router'
 import { getServicesByStation } from "../services/allServicesService"
+import { getReviewsByStation } from "../services/allStationService"
+function getAverageRating(reviews) {
+  if (reviews.length === 0) return "No ratings yet"
+
+  const total = reviews.reduce((sum, review) => sum + Number(review.rating), 0)
+
+  return (total / reviews.length).toFixed(1)
+}
 function AllStation() {
   const [stations, setStations] = useState([])
   const [search, setSearch] = useState('')
@@ -15,6 +23,7 @@ function AllStation() {
         const stationResponse = await getAllStations()
         for (let station of stationResponse) {
           station.services = await getServicesByStation(station._id)
+          station.reviews = await getReviewsByStation(station._id)
         }
         setStations(stationResponse)
       } catch (err) {
@@ -88,6 +97,7 @@ function AllStation() {
           )}
           <div className="station-info">
           <h3>Name: {oneStation.name}</h3>
+          <p>⭐ {getAverageRating(oneStation.reviews)}</p>
               {oneStation.openingHours === "24/24" && (
         <>
           <span className="open-24">Open 24/24</span>

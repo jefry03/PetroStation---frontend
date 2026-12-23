@@ -134,12 +134,6 @@ function Dashboard() {
               <p>Average Rating</p>
               <h2>{averageRating}</h2>
             </div>
-
-            <div className="dashboard-stat-card">
-              <div className="stat-icon">📍</div>
-              <p>Governorates</p>
-              <h2>{new Set(stations.map((station) => station.Governorate)).size}</h2>
-            </div>
           </>
         ) : (
           <>

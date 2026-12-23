@@ -260,8 +260,9 @@ function UpdateStation() {
                         {fuel}
                     </label>
                 ))}
-
-                <button type="submit">Update Station</button>
+                <div className="update-submit">
+                    <button type="submit">Update Station</button>
+                </div>
             </form>
         </div>
     );

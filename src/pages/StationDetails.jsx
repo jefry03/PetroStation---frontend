@@ -20,7 +20,7 @@ function StationDetails() {
   ];
 
   const allFuelTypes = [
-    "mumtaz",
+    "Premium",
     "Jayyid",
     "Diesel",
     "Super",
@@ -33,7 +33,7 @@ function StationDetails() {
     "Commercial Shops": "/public/css/images/shop.png",
   };
   const fuelImages = {
-    mumtaz: "/public/css/images/mumtaz.png",
+    Premium: "/public/css/images/mumtaz.png",
     Jayyid: "/public/css/images/jayyid.png",
     Diesel: "/public/css//images/diesl.png",
     Super: "/public/css/images/super.png",
@@ -238,7 +238,11 @@ function StationDetails() {
                 />
               )}
 
-              <h3>{fuel}</h3>
+              <h3>
+                {fuel === "Premium" ? "Mumtaz (95)" :
+                  fuel === "Jayyid" ? "Jayyid (91)" :
+                    fuel}
+              </h3>
 
               <span className={isFuelAvailable ? "availability available" : "availability unavailable"}>
                 {isFuelAvailable ? "✓ Available" : "✕ Unavailable"}
@@ -295,9 +299,9 @@ function StationDetails() {
                   >
                     Edit
                   </button>
-                <button onClick={() => handleDeleteReview(review._id)}>
-    Delete
-</button>
+                  <button onClick={() => handleDeleteReview(review._id)}>
+                    Delete
+                  </button>
                 </>
               )}
             </div>

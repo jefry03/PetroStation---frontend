@@ -23,9 +23,9 @@ function FuelCalculator() {
         OMR: 1.021
     };
     
-    const totalLiters = Number(amount) / fuelPrices[fuelType];
+   const totalLiters = (Number(amount) / currencyMultiplier[currency]) / fuelPrices[fuelType];
 
-    const totalCost = Number(liters) * fuelPrices[fuelType];
+const totalCost = Number(liters) * fuelPrices[fuelType] * currencyMultiplier[currency];
 
     return (
         <div>

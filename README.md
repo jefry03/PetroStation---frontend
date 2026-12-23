@@ -29,7 +29,7 @@ Users can browse petrol stations, view station details, check available fuel typ
 
  <img src="./public/css/images/SignIn.png" className="service-icon"></img>
  
- <img src="./public/css/images/SignUp.png" className="service-icon"></img>
+ <img src="./public/css/images/signUp.png" className="service-icon"></img>
 
 ### Dashboard
  <img src="./public/css/images/admin-dashboard.png" className="service-icon"></img>

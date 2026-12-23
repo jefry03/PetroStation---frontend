@@ -190,8 +190,9 @@ if (formData.image) {
                         {fuel}
                     </label>
                 ))}
-
+                 <div className="form-actions">
                 <button type="submit">Create Station</button>
+                </div>
             </form>
         </div>
     );

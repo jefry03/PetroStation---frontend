@@ -143,18 +143,20 @@ textarea {
 }
 
 .homepage-container {
-    min-height: 85vh;
     width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 76px);
+    margin: 0;
+    padding: 60px 8%;
     display: flex;
     align-items: center;
-    padding: 60px;
     background:
         linear-gradient(rgba(8, 15, 37, 0.5), rgba(8, 15, 37, 0.75)),
         url("https://images.unsplash.com/photo-1695561324569-5e47c76dc0a3?q=80&w=1170&auto=format&fit=crop");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border-radius: 20px;
+    border-radius: 0;
     box-sizing: border-box;
 }
 
@@ -928,4 +930,16 @@ nav {
     gap: 50px;
     border-bottom: 1px solid var(--line);
     flex-wrap: wrap;
+}
+.form-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+.form-actions button {
+    padding: 14px 30px;
+    cursor: pointer;
 }
